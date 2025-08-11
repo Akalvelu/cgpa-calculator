@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGPA Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        color: #fff;
+        padding: 20px;
+    }
+    .container {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 400px;
+        margin: auto;
+    }
+    input, button {
+        padding: 10px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+    }
+    input {
+        width: 80%;
+    }
+    button {
+        background: #ff9800;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #e68900;
+    }
+    .result {
+        font-size: 1.2em;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CGPA Calculator</h1>
+    <label>Number of Subjects: </label>
+    <input type="number" id="subjectCount" min="1">
+    <button onclick="createFields()">Create Fields</button>
+    
+    <div id="inputFields"></div>
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function createFields() {
+    let count = document.getElementById("subjectCount").value;
+    let container = document.getElementById("inputFields");
+    container.innerHTML = ""; // Clear old fields
+    
+    for (let i = 1; i <= count; i++) {
+        container.innerHTML += `
+            <div>
+                <label>Grade Point for Subject ${i}:</label>
+                <input type="number" id="grade${i}" step="0.01" min="0" max="10">
+                <label>Credits:</label>
+                <input type="number" id="credit${i}" step="1" min="1">
+            </div>
+        `;
+    }
+}
+
+function calculateCGPA() {
+    let count = document.getElementById("subjectCount").value;
+    let totalPoints = 0, totalCredits = 0;
+
+    for (let i = 1; i <= count; i++) {
+        let grade = parseFloat(document.getElementById(`grade${i}`).value);
+        let credit = parseFloat(document.getElementById(`credit${i}`).value);
+
+        if (isNaN(grade) || isNaN(credit)) {
+            alert("Please enter all grades and credits!");
+            return;
+        }
+        totalPoints += grade * credit;
+        totalCredits += credit;
+    }
+
+    let cgpa = totalPoints / totalCredits;
+    document.getElementById("result").innerHTML = `Your CGPA is: ${cgpa.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
